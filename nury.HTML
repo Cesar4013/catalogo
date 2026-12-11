@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORMESIC Skincare | Catálogo Interactivo & Asesoría</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafafa;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #4c1d95 0%, #7e22ce 50%, #be185d 100%);
+        }
+        /* Animación suave para modales y tarjetas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        /* Ocultar barra de scroll en filtros horizontales */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="pb-28">
+
+    <!-- Banner Superior de Urgencia / Oferta -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        ✨ ¡ARMA TU RUTINA COMPLETA Y OBTÉN ASESORÍA PERSONALIZADA GRATIS! ✨
+    </div>
+
+    <!-- Hero Section -->
+    <header class="gradient-hero text-white py-10 px-4 sm:px-8 rounded-b-3xl shadow-xl relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left max-w-xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-3">
+                    KORMESIC Professional Skincare
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+                    Transforma tu piel con resultados reales
+                </h1>
+                <p class="text-purple-100 text-sm sm:text-base mb-6">
+                    Descubre la línea exacta que tu rostro necesita. Haz nuestro test de 10 segundos o arma tu kit ideal y pídelo directo por WhatsApp.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                    <button onclick="openQuizModal()" class="bg-white text-purple-900 hover:bg-purple-50 font-bold py-3 px-6 rounded-full shadow-lg transition transform hover:scale-105 flex items-center gap-2">
+                        <span>🪄</span> Descubre tu Rutina Ideal
+                    </button>
+                    <a href="#catalogo" class="bg-purple-800/60 hover:bg-purple-800 text-white border border-purple-400/30 font-semibold py-3 px-6 rounded-full transition">
+                        Ver Catálogo
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Tarjeta flotante de Combos Estrella -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl max-w-xs w-full text-left shadow-2xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🔥 Más Vendido</span>
+                    <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full">TOP 1</span>
+                </div>
+                <h3 class="font-bold text-lg mb-1">Dúo Efecto Glass Skin</h3>
+                <p class="text-xs text-purple-100 mb-4">Kit Tomato 3 en 1 + Vitamin Mousse. Limpieza profunda + luminosidad extrema.</p>
+                <button onclick="addBundle(['tomato-kit', 'vitamin-mousse'])" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-md">
+                    + Agregar Dúo al Pedido
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Filtros por Necesidad de Piel -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 mt-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800">Explora por Necesidad</h2>
+                <p class="text-sm text-slate-500">Filtra los productos según lo que tu piel te pide hoy</p>
+            </div>
+            
+            <!-- Botones de Filtro -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2" id="filter-container">
+                <button onclick="filterProducts('all', this)" class="filter-btn bg-slate-900 text-white px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    Todos (11)
+                </button>
+                <button onclick="filterProducts('antiedad', this)" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    💜 Antiedad y Firmeza
+                </button>
+                <button onclick="filterProducts('manchas', this)" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    🍅 Manchas y Luz
+                </button>
+                <button onclick="filterProducts('hidratacion', this)" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    💧 Hidratación y Sensible
+                </button>
+                <button onclick="filterProducts('solar', this)" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    ☀️ Protección Solar
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se generan dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- Sección de Rutinas Sugeridas (Venta Cruzada / Upselling) -->
+    <section class="max-w-6xl mx-auto px-4 mt-16">
+        <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Maximiza tus resultados</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-2">Combos Estratégicos Recomendados</h2>
+                <p class="text-slate-300 text-sm">Los productos funcionan mejor en equipo. Agrega una rutina completa con un solo clic.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Combo 1 -->
+                <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-purple-500/30 text-purple-200 text-xs font-bold px-2.5 py-1 rounded-full">Efecto Lifting</span>
+                        <h3 class="text-lg font-bold mt-3 mb-2">Rutina Reafirmante Total</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 mb-4">
+                            <li>✓ Kit Botox Collagen (4 pasos)</li>
+                            <li>✓ Contorno de Ojos Botox Keratin</li>
+                            <li>✓ Ampollas 8D HA (Hidratación 8 capas)</li>
+                        </ul>
+                    </div>
+                    <button onclick="addBundle(['botox-kit', 'botox-eyes', 'ampollas-8d'])" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                        Agregar los 3 al Pedido
+                    </button>
+                </div>
+
+                <!-- Combo 2 -->
+                <div class="bg-white/10 border border-amber-400/40 rounded-2xl p-5 flex flex-col justify-between relative">
+                    <div class="absolute -top-3 right-4 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                        Favorito Clientes
+                    </div>
+                    <div>
+                        <span class="bg-red-500/30 text-red-200 text-xs font-bold px-2.5 py-1 rounded-full">Piel de Porcelana</span>
+                        <h3 class="text-lg font-bold mt-3 mb-2">Rutina Antimanchas & Glow</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 mb-4">
+                            <li>✓ Vitamin Mousse (Espuma iluminadora)</li>
+                            <li>✓ Kit Tomato 3 en 1 (Sérum, Crema, Mist)</li>
+                            <li>✓ Sun Stick Aclarante SPF 50+</li>
+                        </ul>
+                    </div>
+                    <button onclick="addBundle(['vitamin-mousse', 'tomato-kit', 'sun-stick'])" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold py-2.5 rounded-xl text-sm transition">
+                        Agregar los 3 al Pedido
+                    </button>
+                </div>
+
+                <!-- Combo 3 -->
+                <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-blue-500/30 text-blue-200 text-xs font-bold px-2.5 py-1 rounded-full">Cero Irritación</span>
+                        <h3 class="text-lg font-bold mt-3 mb-2">Rutina Piel Sensible & Hidratada</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 mb-4">
+                            <li>✓ Cleansing Foam 4 en 1 (Centella Asiática)</li>
+                            <li>✓ Ampollas 8D HA (Reparación)</li>
+                            <li>✓ Protector Solar con Color SPF 60</li>
+                        </ul>
+                    </div>
+                    <button onclick="addBundle(['cleansing-4in1', 'ampollas-8d', 'sunscreen-color'])" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                        Agregar los 3 al Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra Flotante Inferior de Carrito / Pedido WhatsApp -->
+    <div id="floating-cart" class="fixed bottom-4 left-4 right-4 max-w-3xl mx-auto bg-slate-900 text-white p-3.5 sm:px-6 rounded-2xl shadow-2xl border border-slate-700 flex items-center justify-between z-40 transition-transform duration-300 translate-y-32">
+        <div class="flex items-center gap-3">
+            <div class="bg-emerald-500 text-slate-900 font-extrabold w-9 h-9 rounded-full flex items-center justify-center text-sm" id="cart-count">
+                0
+            </div>
+            <div>
+                <p class="text-xs text-slate-400">Tu selección actual</p>
+                <p class="text-sm font-bold" id="cart-summary-text">0 productos seleccionados</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="openCartModal()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold py-2 px-3 sm:px-4 rounded-xl transition">
+                Ver Lista
+            </button>
+            <button onclick="sendToWhatsApp()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold py-2 px-4 sm:px-5 rounded-xl transition flex items-center gap-1.5 shadow-lg">
+                <span>📲</span> Pedir por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: Detalle del Producto (Cómo se usa, beneficios, ingredientes) -->
+    <div id="product-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeOnBackdrop(event, 'product-modal')">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative animate-fade-in shadow-2xl">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <div id="modal-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Test Interactivo "Descubre tu Rutina" -->
+    <div id="quiz-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeOnBackdrop(event, 'quiz-modal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative animate-fade-in shadow-2xl">
+            <button onclick="closeQuizModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            
+            <div id="quiz-step-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Asesoría Express</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-1 mb-2">¿Cuál es tu prioridad #1 hoy?</h3>
+                <p class="text-xs text-slate-500 mb-5">Selecciona una opción para recomendarte los productos exactos de KORMESIC:</p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="showQuizResult('arrugas')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-purple-500 hover:bg-purple-50 transition flex items-center gap-3">
+                        <span class="text-2xl">💜</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Firmeza, arrugas o flacidez</p>
+                            <p class="text-xs text-slate-500">Busco efecto lifting y elasticidad</p>
+                        </div>
+                    </button>
+                    <button onclick="showQuizResult('manchas')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-red-500 hover:bg-red-50 transition flex items-center gap-3">
+                        <span class="text-2xl">🍅</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Manchas, piel opaca o sin brillo</p>
+                            <p class="text-xs text-slate-500">Quiero unificar el tono y efecto glass skin</p>
+                        </div>
+                    </button>
+                    <button onclick="showQuizResult('seca')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 transition flex items-center gap-3">
+                        <span class="text-2xl">🥛</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Piel seca, tirante o madura</p>
+                            <p class="text-xs text-slate-500">Necesito nutrición profunda día y noche</p>
+                        </div>
+                    </button>
+                    <button onclick="showQuizResult('sensible')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3">
+                        <span class="text-2xl">💧</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Piel sensible, roja o con acné</p>
+                            <p class="text-xs text-slate-500">Limpieza suave que calme e hidrate</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-result" class="hidden">
+                <!-- Resultado dinámico del test -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Resumen del Carrito y Configuración de WhatsApp -->
+    <div id="cart-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeOnBackdrop(event, 'cart-modal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative animate-fade-in shadow-2xl">
+            <button onclick="closeCartModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+            <div class="flex items-center justify-between pr-8 mb-1">
+                <h3 class="text-xl font-extrabold text-slate-900">Tu Lista de Pedido</h3>
+                <button onclick="clearCart()" class="text-xs text-red-500 hover:text-red-700 font-semibold underline">Vaciar</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Revisa los productos seleccionados antes de enviar a WhatsApp.</p>
+            
+            <div id="cart-items-container" class="space-y-2 max-h-60 overflow-y-auto mb-4 pr-1">
+                <!-- Items del carrito -->
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl mb-4 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tu Nombre (Opcional):</label>
+                <input type="text" id="customer-name" placeholder="Ej. Camila Gómez" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-purple-500">
+            </div>
+
+            <button onclick="sendToWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                <span>📲</span> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Notificación Toast (Reemplazo elegante de alert) -->
+    <div id="toast" class="fixed top-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+        <span class="text-emerald-400">✓</span> <span id="toast-msg">Producto agregado</span>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN DEL VENDEDOR: Cambia este número por tu WhatsApp real (con código de país, sin +)
+        const WHATSAPP_NUMBER = "573165720308"; 
+
+        // BASE DE DATOS DE PRODUCTOS KORMESIC (Con soporte de imágenes)
+        // TIP: Reemplaza la propiedad "image" de cada producto por la URL real de tu foto (ej. "img/botox-kit.jpg" o un enlace web)
+        const products = [
+            {
+                id: "botox-kit",
+                name: "Kit Rutina Facial Botox Collagen (4 Pasos)",
+                shortTitle: "Kit Botox Collagen 4 Pasos",
+                category: "antiedad",
+                tag: "Más Completo",
+                badgeColor: "bg-purple-100 text-purple-800",
+                accentColor: "from-purple-700 to-indigo-900",
+                fallbackHex: "581c87",
+                image: "img/Botox%20Collagen.jpeg",
+                icon: "💜",
+                shortDesc: "Tu piel más joven, firme y radiante. Incluye limpiador con cepillo, mascarilla, crema y sérum.",
+                priceText: "Consultar Promo Kit",
+                includes: [
+                    "1. Botox Cleansing (150 ml) con cepillo integrado",
+                    "2. Firming Mask (Mascarilla reafirmante)",
+                    "3. Anti-Wrinkle Cream (50 g)",
+                    "4. Anti-Wrinkle Serum (30 ml)"
+                ],
+                benefits: [
+                    "Reafirma la piel y mejora la elasticidad",
+                    "Hidrata en profundidad",
+                    "Disminuye líneas de expresión",
+                    "Fórmula profesional con Colágeno y Péptidos"
+                ],
+                howToUse: "1. Limpia con el cepillo de Botox Cleansing. 2. Aplica la Firming Mask 15 min. 3. Hidrata con la crema. 4. Sella y protege con el sérum día y noche."
+            },
+            {
+                id: "botox-eyes",
+                name: "Contorno de Ojos Botox Keratin (20 g)",
+                shortTitle: "Contorno Ojos Botox",
+                category: "antiedad",
+                tag: "Mirada Descansada",
+                badgeColor: "bg-purple-100 text-purple-800",
+                accentColor: "from-purple-600 to-purple-900",
+                fallbackHex: "6b21a8",
+                image: "img/Botox_Contorno_De_Ojos.jpeg",
+                icon: "👁️",
+                shortDesc: "Reduce ojeras, disminuye bolsas y suaviza líneas finas alrededor de los ojos.",
+                priceText: "Disponible Individual",
+                includes: ["Tubo aplicador metálico de 20 g con Colágeno y Keratina"],
+                benefits: [
+                    "Reduce ojeras oscuras",
+                    "Disminuye bolsas e hinchazón",
+                    "Fortalece la piel delicada con Keratina"
+                ],
+                howToUse: "Aplica una pequeña cantidad en el contorno de ojos mañana y noche dando suaves toques con el aplicador hasta absorber."
+            },
+            {
+                id: "botox-body",
+                name: "Botox Capilar Keratin Hair Mask (350 g)",
+                shortTitle: "Botox Capilar 350 g",
+                category: "hidratacion",
+                tag: "Alisado y Reparación",
+                badgeColor: "bg-purple-100 text-purple-800",
+                accentColor: "from-indigo-600 to-purple-800",
+                fallbackHex: "4338ca",
+                image: "img/Botox_capilar.jpeg",
+                icon: "💆‍♀️",
+                shortDesc: "Mascarilla capilar con keratina que nutre profundamente, ayuda a reparar el cabello maltratado y reduce el frizz.",
+                priceText: "350 g · Rinde 8–12 aplicaciones",
+                includes: ["Mascarilla Botox Keratin Hair Mask de 350 g"],
+                benefits: [
+                    "Ayuda a suavizar el cabello y controlar el esponjado",
+                    "Nutrición profunda para cabello maltratado",
+                    "Aporta un acabado liso y brillante"
+                ],
+                howToUse: "Lava el cabello con shampoo y sécalo con toalla hasta dejarlo húmedo. Aplica el producto de medios a puntas, deja actuar 20–30 minutos y enjuaga solo con agua. Seca con secador y plancha para sellar. La imagen recomienda usarlo una vez por semana si el cabello está muy dañado y luego cada 15 días."
+            },
+            {
+                id: "soya-kit",
+                name: "Kit Facial Leche de Soya & Retinol (6 Productos)",
+                shortTitle: "Kit Leche de Soya 6 Pzas",
+                category: "antiedad",
+                tag: "Nutrición Profunda",
+                badgeColor: "bg-amber-100 text-amber-800",
+                accentColor: "from-amber-600 to-yellow-700",
+                fallbackHex: "b45309",
+                image: "img/Leche_de_soya.jpeg",
+                icon: "🥛",
+                shortDesc: "Ideal para piel seca y madura. Suaviza, rejuvenece y unifica el tono.",
+                priceText: "Kit 6 Piezas",
+                includes: [
+                    "1. Jabón limpiador facial",
+                    "2. Sérum concentrado",
+                    "3. Tónico equilibrante",
+                    "4. Contorno de ojos",
+                    "5. Crema hidratante día",
+                    "6. Crema hidratante noche"
+                ],
+                benefits: [
+                    "Hidrata y nutre profundamente",
+                    "Reduce líneas finas gracias al Retinol",
+                    "Unifica el tono y aporta luminosidad"
+                ],
+                howToUse: "Lava con jabón -> aplica tónico y sérum -> aplica contorno de ojos -> usa crema de día en la mañana y crema de noche antes de dormir."
+            },
+            {
+                id: "tomato-kit",
+                name: "Kit Tomato 3 en 1 – Vitamina C & Niacinamida",
+                shortTitle: "Kit Tomato 3 en 1",
+                category: "manchas",
+                tag: "Efecto Glass Skin",
+                badgeColor: "bg-red-100 text-red-800",
+                accentColor: "from-red-500 to-orange-600",
+                fallbackHex: "dc2626",
+                image: "img/Kit_Tomate_3en1.jpeg",
+                icon: "🍅",
+                shortDesc: "Vegano y Cruelty Free. Ilumina, reduce manchas y deja efecto piel de cristal.",
+                priceText: "Kit 3 Piezas",
+                includes: [
+                    "1. Brightening Serum (30 ml)",
+                    "2. Brightening Cream (50 g)",
+                    "3. Face Mist Refrescante (100 ml)"
+                ],
+                benefits: [
+                    "Con extracto de Tomate, Niacinamida, Vitamina C y Arbutina",
+                    "Reduce manchas y marcas de acné",
+                    "Efecto Glass Skin inmediato"
+                ],
+                howToUse: "Paso 1: 2-3 gotas de Sérum. Paso 2: Sella con la Crema. Paso 3: Rocía el Face Mist a 20 cm durante el día para refrescar."
+            },
+            {
+                id: "lemon-kit",
+                name: "Kit Facial Aclarante de Limón (6 Productos)",
+                shortTitle: "Kit Limón 6 Pzas",
+                category: "manchas",
+                tag: "Antimanchas Total",
+                badgeColor: "bg-yellow-100 text-yellow-800",
+                accentColor: "from-yellow-400 to-amber-500",
+                fallbackHex: "ca8a04",
+                image: "img/Kit_Facila_Aclarante_De_Limon_6_Productos.jpeg",
+                icon: "🍋",
+                shortDesc: "Rutina completa con extractos de limón para aclarar, unificar el tono y quitar opacidad.",
+                priceText: "Kit 6 Piezas",
+                includes: [
+                    "1. Espuma limpiadora",
+                    "2. Tónico aclarante",
+                    "3. Esencia iluminadora",
+                    "4. Suero concentrado",
+                    "5. Almohadillas blanqueadoras",
+                    "6. Bloqueador solar"
+                ],
+                benefits: [
+                    "Aclara y unifica el tono de la piel",
+                    "Reduce manchas y opacidad",
+                    "Incluye protección solar para evitar nuevas manchas"
+                ],
+                howToUse: "Limpia con espuma -> aplica tónico y esencia -> aplica suero -> usa almohadillas en zonas con manchas -> termina con bloqueador."
+            },
+            {
+                id: "sun-stick",
+                name: "Protector Solar en Barra Sun Stick SPF 50+",
+                shortTitle: "Sun Stick SPF 50+",
+                category: "solar",
+                tag: "Práctico 20g",
+                badgeColor: "bg-yellow-100 text-yellow-800",
+                accentColor: "from-amber-400 to-yellow-600",
+                fallbackHex: "d97706",
+                image: "img/Protector_Solar_En_Barra.jpeg",
+                icon: "☀️",
+                shortDesc: "Bloqueador en barra aclarante con extracto de limón. Cero sensación grasosa.",
+                priceText: "Formato Portátil",
+                includes: ["Barra solar portátil de 20 g SPF 50+"],
+                benefits: [
+                    "Alta protección contra rayos UV (SPF 50+)",
+                    "Aclara y unifica el tono",
+                    "Ideal para retocar sobre maquillaje sin ensuciar tus manos"
+                ],
+                howToUse: "Gira la base 5mm, aplica directo en rostro o cuerpo con movimientos suaves. Reaplica cada 3-4 horas."
+            },
+            {
+                id: "sunscreen-color",
+                name: "Protector Solar Facial con Color SPF 60 PA++++",
+                shortTitle: "Solar con Color SPF 60",
+                category: "solar",
+                tag: "Tono Warm Yellow",
+                badgeColor: "bg-orange-100 text-orange-800",
+                accentColor: "from-orange-600 to-red-700",
+                fallbackHex: "ea580c",
+                image: "img/Protector_Solar_Con_Color.jpeg",
+                icon: "🛡️",
+                shortDesc: "Protección extrema para piel sensible. Unifica el tono sin dejar la cara blanca.",
+                priceText: "Uso Diario",
+                includes: ["Protector Solar Facial con Color (Tono Warm Yellow)"],
+                benefits: [
+                    "Máxima protección SPF 60 PA++++",
+                    "Unifica el tono natural (Warm Yellow)",
+                    "Especialmente formulado para piel sensible"
+                ],
+                howToUse: "Agita antes de usar. Aplica en rostro y cuello como último paso de tu rutina de día, incluso si no sale el sol."
+            },
+            {
+                id: "cleansing-4in1",
+                name: "Cleansing Foam 4 en 1 – Limpieza Calmante (150 ml)",
+                shortTitle: "Cleansing Foam 4 en 1",
+                category: "hidratacion",
+                tag: "Piel Sensible / Acné",
+                badgeColor: "bg-blue-100 text-blue-800",
+                accentColor: "from-blue-600 to-indigo-800",
+                fallbackHex: "2563eb",
+                image: "img/Cleasing_Foam_4en1.jpeg",
+                icon: "🌿",
+                shortDesc: "Con Centella Asiática, Manzanilla y Lavanda. Limpia profundo sin resecar ni irritar.",
+                priceText: "150 ml Rendidor",
+                includes: ["Espuma limpiadora facial 150 ml con válvula espumadora"],
+                benefits: [
+                    "4 en 1: Limpia, Calma, Hidrata y Refresca",
+                    "Calma piel roja, irritada, con acné o rosácea leve",
+                    "Perfecta para doble limpieza mañana y noche"
+                ],
+                howToUse: "Humedece el rostro, presiona 1-2 pumps de espuma, masajea en círculos por 30 segundos y enjuaga con agua tibia."
+            },
+            {
+                id: "vitamin-mousse",
+                name: "Vitamin Mousse – Espuma Iluminadora (150 ml)",
+                shortTitle: "Vitamin Mousse 150ml",
+                category: "manchas",
+                tag: "Vitaminas B3, C, B5 y E",
+                badgeColor: "bg-cyan-100 text-cyan-800",
+                accentColor: "from-cyan-500 to-blue-600",
+                fallbackHex: "0891b2",
+                image: "img/Vitamin_Mousse.jpeg",
+                icon: "🫧",
+                shortDesc: "Espuma vitaminada que elimina grasa, limpia poros e ilumina la piel opaca.",
+                priceText: "150 ml Rendidor",
+                includes: ["Espuma facial iluminadora 150 ml"],
+                benefits: [
+                    "Enriquecida con Niacinamida (B3), Vitamina C, B5 y E",
+                    "Elimina exceso de grasa sin dejar piel tirante",
+                    "Combina perfecto con el Kit Tomato 3 en 1"
+                ],
+                howToUse: "Aplica 2 pumps sobre el rostro húmedo mañana y noche, masajea suavemente y enjuaga."
+            },
+            {
+                id: "ampollas-8d",
+                name: "Ampollas 8D HA – Hidratación Extrema (5 x 2ml)",
+                shortTitle: "Ampollas 8D HA",
+                category: "hidratacion",
+                tag: "Efecto Relleno",
+                badgeColor: "bg-indigo-100 text-indigo-800",
+                accentColor: "from-blue-800 to-slate-900",
+                fallbackHex: "1e3a8a",
+                image: "img/Ampollas_8D_HA.jpeg",
+                icon: "💎",
+                shortDesc: "Sérum concentrado con 8 tipos de Ácido Hialurónico que hidrata en 8 capas de la piel.",
+                priceText: "Caja 5 Ampollas",
+                includes: ["Caja con 5 ampollas de vidrio de 2 ml (Rinde para 10 aplicaciones)"],
+                benefits: [
+                    "Hidrata profundo, rellena y da volumen",
+                    "Suaviza líneas de expresión y repara la barrera cutánea",
+                    "1 ampolla alcanza para 2 aplicaciones"
+                ],
+                howToUse: "Tratamiento choque: 1 ampolla diaria por 5 días. Mantenimiento: 2-3 veces por semana. Tip: Guardar en nevera una vez abierta."
+            }
+        ];
+
+        // ESTADO DEL CARRITO Y FILTRO ACTUAL
+        let cart = [];
+        let currentFilter = 'all';
+
+        // FILTRAR PRODUCTOS POR CATEGORÍA
+        function filterProducts(category, btnElement) {
+            currentFilter = category;
+            
+            // Actualizar estilos visuales de los botones de filtro
+            const buttons = document.querySelectorAll('#filter-container .filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            if (btnElement) {
+                btnElement.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btnElement.classList.add('bg-slate-900', 'text-white');
+            }
+
+            renderProducts(category);
+        }
+
+        // RENDERIZAR PRODUCTOS EN EL GRID
+        function renderProducts(filter = currentFilter) {
+            currentFilter = filter;
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const inCart = cart.find(item => item.id === product.id);
+                const qty = inCart ? inCart.qty : 0;
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden animate-fade-in";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Cabecera visual de la tarjeta con Imagen -->
+                        <div class="relative h-52 w-full bg-gradient-to-br ${product.accentColor} overflow-hidden group cursor-pointer" onclick="openProductModal('${product.id}')">
+                            <img src="${product.image}" 
+                                 alt="${product.name}" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x450/${product.fallbackHex}/ffffff?text=${encodeURIComponent(product.shortTitle)}';"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Degradado sutil inferior para garantizar contraste con el título -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+
+                            <!-- Etiqueta superior e icono -->
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-center">
+                                <span class="bg-slate-900/70 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/15">
+                                    ${product.tag}
+                                </span>
+                                <span class="text-xl bg-white/90 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center shadow-md">
+                                    ${product.icon}
+                                </span>
+                            </div>
+
+                            <!-- Título sobre la imagen -->
+                            <h3 class="absolute bottom-3.5 left-4 right-4 text-white font-extrabold text-base sm:text-lg leading-snug drop-shadow">
+                                ${product.name}
+                            </h3>
+                        </div>
+
+                        <!-- Cuerpo de la tarjeta -->
+                        <div class="p-5 pb-3">
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                                ${product.shortDesc}
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="${product.badgeColor} font-bold px-2.5 py-1 rounded-lg">
+                                    ${product.priceText}
+                                </span>
+                                <button onclick="openProductModal('${product.id}')" class="text-purple-700 hover:text-purple-900 font-bold underline">
+                                    Ver modo de uso →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción en el pie de tarjeta -->
+                    <div class="p-5 pt-2">
+                        ${qty === 0 ? `
+                            <button onclick="addToCart('${product.id}')" class="w-full bg-slate-900 hover:bg-purple-800 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                <span>+</span> Agregar al Pedido
+                            </button>
+                        ` : `
+                            <div class="flex items-center justify-between bg-purple-50 border border-purple-200 rounded-xl p-1.5">
+                                <button onclick="updateQty('${product.id}', -1)" class="w-9 h-9 bg-white text-purple-900 rounded-lg font-extrabold shadow-sm hover:bg-purple-100 transition">-</button>
+                                <span class="text-sm font-extrabold text-purple-950">${qty} en tu lista</span>
+                                <button onclick="updateQty('${product.id}', 1)" class="w-9 h-9 bg-purple-700 text-white rounded-lg font-extrabold shadow-sm hover:bg-purple-800 transition">+</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // GESTIÓN DEL CARRITO
+        function addToCart(productId, silent = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ 
+                    id: productId, 
+                    name: product.name, 
+                    shortTitle: product.shortTitle,
+                    icon: product.icon, 
+                    image: product.image,
+                    fallbackHex: product.fallbackHex,
+                    qty: 1 
+                });
+            }
+
+            updateCartUI();
+            if (!silent) {
+                showToast(`Agregado: ${product.shortTitle}`);
+            }
+        }
+
+        function addBundle(productIds) {
+            productIds.forEach(id => addToCart(id, true));
+            showToast(`¡Combo agregado a tu pedido!`);
+        }
+
+        function updateQty(productId, change) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCartUI();
+            renderCartModalItems();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            renderCartModalItems();
+            showToast("Lista vaciada");
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const floatingBar = document.getElementById('floating-cart');
+            const countBadge = document.getElementById('cart-count');
+            const summaryText = document.getElementById('cart-summary-text');
+
+            countBadge.textContent = totalItems;
+            summaryText.textContent = totalItems === 1 
+                ? "1 producto seleccionado" 
+                : `${totalItems} productos seleccionados`;
+
+            if (totalItems > 0) {
+                floatingBar.classList.remove('translate-y-32');
+            } else {
+                floatingBar.classList.add('translate-y-32');
+            }
+
+            renderProducts(currentFilter);
+        }
+
+        // MODAL 1: DETALLE DEL PRODUCTO
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="relative h-56 w-full rounded-2xl overflow-hidden mb-5 mt-2 bg-gradient-to-br ${product.accentColor}">
+                    <img src="${product.image}" 
+                         alt="${product.name}" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/${product.fallbackHex}/ffffff?text=${encodeURIComponent(product.shortTitle)}';"
+                         class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-xl">${product.icon}</span>
+                            <span class="bg-white/20 backdrop-blur-md text-xs font-bold px-2.5 py-0.5 rounded-full">${product.tag}</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold leading-snug">${product.name}</h3>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-sm text-slate-700">
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1.5">📦 ¿Qué incluye?</h4>
+                        <ul class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1 text-xs">
+                            ${product.includes.map(inc => `<li>• ${inc}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1.5">✨ Beneficios Clave</h4>
+                        <ul class="space-y-1.5 text-xs">
+                            ${product.benefits.map(b => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold">✓</span>
+                                    <span>${b}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-100 p-3.5 rounded-xl">
+                        <h4 class="font-extrabold text-purple-900 text-xs uppercase tracking-wider mb-1">💡 Modo de Uso</h4>
+                        <p class="text-xs text-purple-950 leading-relaxed">${product.howToUse}</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button onclick="addToCart('${product.id}'); closeProductModal();" class="w-full bg-slate-900 hover:bg-purple-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg">
+                        + Agregar a mi Pedido
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // MODAL 2: TEST INTERACTIVO DE RUTINA
+        function openQuizModal() {
+            document.getElementById('quiz-step-1').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showQuizResult(need) {
+            const recommendations = {
+                arrugas: {
+                    title: "Rutina Efecto Lifting & Firmeza",
+                    desc: "Para combatir líneas de expresión y flacidez, la combinación de Colágeno, Péptidos y Ácido Hialurónico 8D es infalible:",
+                    ids: ['botox-kit', 'botox-eyes', 'ampollas-8d']
+                },
+                manchas: {
+                    title: "Rutina Iluminadora Glass Skin",
+                    desc: "Para unificar el tono y borrar manchas de sol o acné sin irritar, te recomendamos Vitamina C + Niacinamida + Protección UV:",
+                    ids: ['vitamin-mousse', 'tomato-kit', 'sun-stick']
+                },
+                seca: {
+                    title: "Rutina Nutrición Profunda & Retinol",
+                    desc: "Tu piel necesita lípidos nutritivos y renovación celular suave día y noche:",
+                    ids: ['soya-kit', 'ampollas-8d', 'sunscreen-color']
+                },
+                sensible: {
+                    title: "Rutina Calmante & Reparadora",
+                    desc: "Fórmulas con Centella Asiática y Manzanilla que desinflaman, hidratan y protegen tu barrera cutánea:",
+                    ids: ['cleansing-4in1', 'ampollas-8d', 'sunscreen-color']
+                }
+            };
+
+            const rec = recommendations[need];
+            const recProducts = rec.ids.map(id => products.find(p => p.id === id));
+
+            document.getElementById('quiz-step-1').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+
+            resultDiv.innerHTML = `
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">✨ Tu Diagnóstico Listo</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-1 mb-2">${rec.title}</h3>
+                <p class="text-xs text-slate-600 mb-4 leading-relaxed">${rec.desc}</p>
+
+                <div class="space-y-2 mb-5">
+                    ${recProducts.map(p => `
+                        <div class="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <img src="${p.image}" 
+                                 alt="${p.name}" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/150x150/${p.fallbackHex}/ffffff?text=${encodeURIComponent(p.icon)}';"
+                                 class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-200">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-bold text-slate-800 truncate">${p.name}</p>
+                                <p class="text-[11px] text-slate-500">${p.tag}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="space-y-2">
+                    <button onclick="addBundle(${JSON.stringify(rec.ids).replace(/"/g, "'")}); closeQuizModal();" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
+                        + Agregar los 3 Productos al Pedido
+                    </button>
+                    <button onclick="openQuizModal()" class="w-full text-xs font-semibold text-slate-500 hover:text-slate-800 py-2">
+                        ← Volver a elegir otra necesidad
+                    </button>
+                </div>
+            `;
+        }
+
+        // MODAL 3: CARRITO DE COMPRAS
+        function openCartModal() {
+            renderCartModalItems();
+            const modal = document.getElementById('cart-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderCartModalItems() {
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-slate-400 py-6">Aún no has agregado productos a tu lista.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${item.image}" 
+                             alt="${item.name}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/${item.fallbackHex}/ffffff?text=${encodeURIComponent(item.icon)}';"
+                             class="w-11 h-11 rounded-lg object-cover shrink-0 bg-slate-200">
+                        <span class="text-xs font-bold text-slate-800 leading-tight line-clamp-2">${item.name}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1 shrink-0">
+                        <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100 rounded font-bold">-</button>
+                        <span class="text-xs font-extrabold px-1.5">${item.qty}</span>
+                        <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100 rounded font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ENVIAR PEDIDO A WHATSAPP
+        function sendToWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Agrega al menos un producto primero");
+                return;
+            }
+
+            const customerName = document.getElementById('customer-name').value.trim();
+            let message = `¡Hola! ✨ Me interesa pedir los siguientes productos de *KORMESIC Skincare*:\n\n`;
+            
+            cart.forEach(item => {
+                message += `▪️ *${item.qty}x* ${item.name}\n`;
+            });
+
+            if (customerName) {
+                message += `\n👤 *Mi nombre:* ${customerName}`;
+            }
+
+            message += `\n\n¿Me confirmas disponibilidad, precios y envío por favor? 😊`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // UTILIDADES UI (TOAST Y CIERRE AL HACER CLIC FUERA)
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2600);
+        }
+
+        function closeOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                const modal = document.getElementById(modalId);
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // INICIALIZAR CATÁLOGO AL CARGAR
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+        });
+    </script>
+</body>
+</html>
